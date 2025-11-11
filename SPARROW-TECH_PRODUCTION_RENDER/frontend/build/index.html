@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sparrow Tech</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+  <div id="root">
+    <main style="font-family:Arial, sans-serif;max-width:1100px;margin:2rem auto;padding:1rem;">
+      <header style="text-align:center">
+        <h1 style="margin:0;color:#0b3d91">Sparrow Tech — Crypto & Forex Dashboard</h1>
+        <p style="color:#666">Live demo interface — connect backend at /api/</p>
+      </header>
+      <section style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+        <div style="width:48%;background:#fff;padding:1rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+          <h2 style="margin-top:0">Crypto Prices</h2>
+          <div id="crypto">Loading...</div>
+        </div>
+        <div style="width:48%;background:#fff;padding:1rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+          <h2 style="margin-top:0">Forex Rates</h2>
+          <div id="forex">Loading...</div>
+        </div>
+      </section>
+      <footer style="text-align:center;margin-top:2rem;color:#888">© Sparrow Tech 2025</footer>
+    </main>
+  </div>
+  <script>
+  async function fetchData(){
+    try{
+      const c = await fetch('/api/market_sample').then(r=>r.json()).catch(()=>({}));
+      document.getElementById('crypto').innerText = JSON.stringify(c.crypto || {}, null, 2);
+      document.getElementById('forex').innerText = JSON.stringify(c.forex || {}, null, 2);
+    }catch(e){ console.error(e); }
+  }
+  fetchData();
+  setInterval(fetchData, 5000);
+  </script>
+</body>
+</html>

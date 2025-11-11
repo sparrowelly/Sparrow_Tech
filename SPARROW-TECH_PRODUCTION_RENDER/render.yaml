@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: sparrow-backend
+    env: docker
+    plan: free
+    dockerfilePath: backend/Dockerfile
+    buildCommand: ''
+    startCommand: ''
+    envVars:
+      - key: MONGO_URI
+        fromDatabase:
+          name: sparrow-mongo
+          property: CONNECTION_URI
+
+  - type: web
+    name: sparrow-frontend
+    env: docker
+    plan: free
+    dockerfilePath: frontend/Dockerfile
+    buildCommand: ''
+    startCommand: ''
+    envVars: []
+
+databases:
+  - name: sparrow-mongo
+    engine: mongodb
+    plan: starter
